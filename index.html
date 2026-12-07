@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부동산 RFP 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 촘촘한 데스크 화면 — 한 화면에 모든 핵심 정보
+   IDEA: 플래너 한 장에 요약된 LP 출자 공고 상황판
+   PICTURE: 공고 표가 중심, 옆에 마감 캘린더와 누적 곡선
+   COLOUR and TYPE: 크림 #F3EEE7, 포레스트 #3D4E3E, 테라코타 #C4876C / Cormorant 숫자, Pretendard 12–13px
+   LAYOUT: 헤더 1줄 → KPI 6칸 1줄 → 3단(공고표 | 주목·캘린더 | 차트·기관·전략·출처) */
+:root{color-scheme:light;--bg:#F3EEE7;--paper:#FBF8F3;--line:#E7E0D5;--ink:#2A2A26;--mute:#857F75;--fo:#3D4E3E;--on:#F1EDE5;--tc:#B8775C;--tcL:#F3E3D9;--sg:#9EAD95;--sgL:#E4E9DE}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.num{font-family:"Cormorant Garamond",serif;font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.lbl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500}
+svg.i{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--tc);outline-offset:1px;border-radius:4px}
+.wrap{max-width:1560px;margin:0 auto;padding:12px clamp(8px,1.4vw,16px) 16px;display:grid;gap:10px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.bh h2{margin:0;font-size:12px;font-weight:700;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-chevl" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+<div class="wrap">
+
+<style>
+.hdr{display:flex;align-items:baseline;gap:10px 16px;flex-wrap:wrap;padding:2px 2px 0}
+.hdr h1{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;line-height:1;color:var(--fo)}
+.hdr .t2{font-size:13px;font-weight:600}
+.hdr .meta{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.hdr .meta b{color:var(--ink);font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.k{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.k .lbl{display:block}
+.k .s{font-size:11px;color:var(--mute);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k .num{font-size:30px;line-height:1}
+.k.g{background:var(--fo);border-color:var(--fo);color:var(--on)}.k.g .lbl,.k.g .s{color:#C9CFC2}
+.k.t .num{color:var(--tc)}
+@media(max-width:1000px){.kpi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.hdr .meta{margin-left:0}}
+</style>
+<header class="hdr"><h1>RFP Desk</h1><span class="t2">국내 기관투자자 부동산 위탁운용사 공고</span><span class="meta"><span id="dt"></span><span>마지막 확인 <b id="upd"></b></span><span>평일 08:41 자동 확인</span></span></header>
+<section class="kpi">
+  <div class="k g"><div><span class="lbl">접수중</span><div class="s" id="k1s"></div></div><b class="num" id="k1">0</b></div>
+  <div class="k t"><div><span class="lbl">14일 내 마감</span><div class="s" id="k2s"></div></div><b class="num" id="k2">0</b></div>
+  <div class="k"><div><span class="lbl">해외 부동산</span><div class="s" id="k3s"></div></div><b class="num" id="k3">0</b></div>
+  <div class="k"><div><span class="lbl">국내 부동산</span><div class="s" id="k4s"></div></div><b class="num" id="k4">0</b></div>
+  <div class="k"><div><span class="lbl">올해 공고</span><div class="s" id="k5s"></div></div><b class="num" id="k5">0</b></div>
+  <div class="k"><div><span class="lbl">최근 30일</span><div class="s">새로 게시된 공고</div></div><b class="num" id="k6">0</b></div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+.col{display:grid;gap:10px}
+.ctl{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:none;border-radius:999px;padding:2px 10px;font-size:12px;min-height:28px}
+.tab[aria-pressed=true]{background:var(--fo);border-color:var(--fo);color:var(--on)}
+.srch{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--mute);margin-left:4px}
+.srch input{border:0;background:none;font:inherit;font-size:13px;color:var(--ink);height:28px;width:130px;outline:none}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;letter-spacing:.1em;color:var(--mute);font-weight:500;text-align:left;padding:4px 6px;border-bottom:1px solid var(--ink);white-space:nowrap;cursor:pointer;user-select:none}
+th[aria-sort=ascending]::after{content:" ↑"}th[aria-sort=descending]::after{content:" ↓"}
+td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:#F6F1EA}
+td.st{white-space:nowrap;width:64px}
+.dd{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:17px;color:var(--tc);line-height:1}
+.sp{font-size:11px;color:var(--mute)}
+.sp.done{color:var(--fo)}
+td.ttl a{font-weight:600;line-height:1.35}td.ttl a:hover{text-decoration:underline}
+td.ttl .x{font-size:11px;color:var(--mute);margin-top:1px}
+.pill{display:inline-block;font-size:10px;padding:0 6px;border-radius:4px;line-height:16px;white-space:nowrap;margin-right:3px}
+.p-ov{background:var(--fo);color:var(--on)}.p-dom{background:var(--sgL);color:var(--fo)}.p-st{border:1px solid var(--line);color:var(--mute)}
+td.dt{white-space:nowrap;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+td.sz{font-size:12px;width:120px;color:var(--mute)}
+td.in{white-space:nowrap;font-size:12px;width:1%}
+.empty{color:var(--mute);padding:10px 0;font-size:12px}
+@media(max-width:1200px){.grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.c3{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.c3{grid-template-columns:minmax(0,1fr)}
+ .stack thead{display:none}.stack tr{display:grid;grid-template-columns:64px minmax(0,1fr);border-bottom:1px solid var(--line);padding:6px 0}.stack td{border:0;padding:2px 4px}.stack td.st{grid-row:span 3}.stack td.sz,.stack td.dt{grid-column:2;font-size:11px;color:var(--mute)}.stack td.dt::before{content:attr(data-l) " ";}.srch input{width:100px}}
+</style>
+<div class="grid">
+  <section class="box" id="notices">
+    <div class="bh"><h2>공고 목록 <span class="sp" id="cnt"></span></h2><div class="ctl" id="ctl"></div></div>
+    <table class="stack"><thead><tr><th data-s="st">상태</th><th data-s="inst">기관</th><th data-s="title">공고명</th><th data-s="size">규모</th><th data-s="posted">공고일</th><th data-s="deadline">마감</th></tr></thead><tbody id="tb"></tbody></table>
+  </section>
+
+  <div class="col">
+<style>
+.pr{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:6px;padding:5px 0;border-bottom:1px solid var(--line);align-items:start}
+.pr:last-child{border-bottom:0}
+.pr .n{font-family:"Cormorant Garamond",serif;font-size:18px;line-height:1;color:var(--tc);font-weight:600}
+.pr a{font-weight:600;font-size:12px;line-height:1.35;display:block}
+.pr .m{font-size:11px;color:var(--mute)}
+.pr .r{font-size:11px;color:var(--mute);white-space:nowrap;text-align:right}
+.pr .tr{height:2px;background:var(--line);margin-top:4px}.pr .tr i{display:block;height:100%;background:var(--tc)}
+.cn{display:flex;align-items:center;gap:2px;font-size:12px;color:var(--tc);font-weight:600}
+.cn button{background:none;border:0;color:var(--tc);width:24px;height:24px;border-radius:6px;display:grid;place-items:center;padding:0}
+.cn button:hover{background:var(--tcL)}.cn .td{width:auto;padding:0 6px;font-size:11px;font-weight:500}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.cal .w{font-size:9px;color:var(--mute);padding:2px 0}
+.cal button{background:none;border:0;height:26px;width:26px;margin:1px auto;font-size:12px;border-radius:50%;position:relative;padding:0}
+.cal button.o{color:#CBC3B7}.cal button.t{background:var(--fo);color:var(--on)}.cal button.sel{outline:1.5px solid var(--tc)}
+.cal button i{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%}
+.cal i.dl{background:var(--tc)}.cal i.dp{background:var(--sg)}.cal i.both{width:8px;background:linear-gradient(90deg,var(--tc) 50%,var(--sg) 50%)}
+.evs{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;font-size:11px;max-height:120px;overflow:auto}
+.evs div{display:grid;grid-template-columns:34px 7px minmax(0,1fr);gap:6px;padding:2px 0;align-items:center}
+.evs time{color:var(--mute)}.evs .b{width:6px;height:6px;border-radius:50%}
+.lg{display:flex;gap:10px;font-size:10px;color:var(--mute);margin-top:4px}.lg i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px}
+</style>
+    <section class="box"><div class="bh"><h2>주목할 공고</h2><span class="sp">접수중 우선 · 해외 우선</span></div><div id="pri"></div></section>
+    <section class="box" id="calendar"><div class="bh"><h2>마감 캘린더</h2><span class="cn"><button id="pv" aria-label="이전 달"><svg class="i"><use href="#i-chevl"/></svg></button><span id="calT"></span><button id="nx" aria-label="다음 달"><svg class="i"><use href="#i-chev"/></svg></button><button class="td" id="tdy">오늘</button></span></div>
+      <div class="cal" id="cal"></div><div class="lg"><span><i style="background:var(--tc)"></i>마감</span><span><i style="background:var(--sg)"></i>공고</span></div><div class="evs" id="evs"></div></section>
+  </div>
+
+  <div class="col c3">
+<style>
+.nw{background:var(--fo);color:var(--on);border-radius:10px;padding:10px 12px}
+.nw .top{display:flex;justify-content:space-between;align-items:baseline}
+.nw .lbl{color:#C9CFC2}
+.nw .num{font-size:28px;line-height:1}
+.nw .rng{display:flex;gap:2px}.nw .rng button{background:none;border:0;color:var(--on);opacity:.65;font-size:10px;padding:2px 7px;border-radius:999px;min-height:22px}
+.nw .rng button[aria-pressed=true]{opacity:1;background:rgba(255,255,255,.14)}
+.fig{position:relative;height:84px;margin-top:4px}.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trk{width:100%;border-collapse:collapse;font-size:12px}
+.trk th{border-bottom:1px solid var(--line);text-align:center;padding:2px;cursor:default;font-size:9px}
+.trk th:first-child,.trk td:first-child{text-align:left}
+.trk td{padding:3px 2px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+.trk td:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.trk td small{color:var(--mute);font-size:10px;margin-left:3px}
+.dot{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;border:1px solid var(--line)}
+.dot.on{background:var(--sg);border-color:var(--sg);color:#fff}.dot.ov{background:var(--fo);border-color:var(--fo)}
+.dot svg{width:8px;height:8px;stroke-width:3.5}
+.gl{display:grid;grid-template-columns:76px minmax(0,1fr) 46px;gap:6px;align-items:center;font-size:12px;padding:2px 0}
+.gl span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl .tr{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.gl .tr i{display:block;height:100%;background:var(--fo)}
+.gl .v{text-align:right;color:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}
+.srcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.srcs a{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px 0;border-bottom:1px solid var(--line);font-size:12px;min-height:28px}
+.srcs a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srcs a:hover{color:var(--tc)}.srcs svg{color:var(--mute)}
+.note{font-size:11px;color:var(--mute);margin:6px 0 0;line-height:1.5}
+</style>
+    <section class="nw"><div class="top"><div><span class="lbl">누적 공고</span> <b class="num" id="nwN">0</b></div><div class="rng" id="rng"></div></div><div class="fig" id="fig"><svg id="area" aria-label="월별 누적 공고 수"></svg></div></section>
+    <section class="box" id="tracker"><div class="bh"><h2>기관별 트래커</h2><span class="lg" style="margin:0"><span><i style="background:var(--sg)"></i>국내</span><span><i style="background:var(--fo)"></i>해외</span></span></div><table class="trk" id="trk"></table></section>
+    <section class="box"><div class="bh"><h2>전략별 비중</h2></div><div id="strat"></div></section>
+    <section class="box" id="sources"><div class="bh"><h2>출처 게시판</h2></div><ul class="srcs" id="srcs"></ul><p class="note">해외 부동산 출자는 공개 공고 없이 개별 GP 접촉·국내 위탁사 선정으로 진행되는 경우가 많습니다.</p></section>
+  </div>
+</div>
+</div>
+
+<script id="snap" type="application/json">
+{"checkedAt":"2026-12-07 22:40","rows":[
+{"id":"cw-2026h2-senior-loan","inst":"건설근로자공제회","title":"2026년도 하반기 대체투자 [국내 부동산 선순위 대출펀드] 위탁운용사 선정계획","region":"국내","strategy":"대출(선순위)","size":"1,000억원 (2개사 각 500억)","posted":"2026-11-03","deadline":"2026-11-17","deadlineNote":"12월 말 최종 통지 예정","stage":"심사중","summary":"보수 차감 후 목표수익률 6%.","result":"","url":"https://www.cw.or.kr/index.do"},
+{"id":"kpost-2026-domestic-loan","inst":"우정사업본부(우체국예금)","title":"[공고 제2026-97호] 우체국예금 국내부동산 대출전략 펀드 위탁운용사 모집","region":"국내","strategy":"대출","size":"","posted":"2026-07-20","deadline":"","deadlineNote":"","stage":"마감","summary":"","result":"","url":"https://kpasset.go.kr/board.es?bid=0041&intro_yn=Y&mid=a10510000000"},
+{"id":"kpost-2026-reits","inst":"우정사업본부(우체국금융)","title":"[공고 제2026-57호] 우체국금융 국내부동산 리츠 위탁운용사 모집","region":"국내","strategy":"리츠","size":"5,000억원 내외 (1개사)","posted":"2026-05-08","deadline":"2026-05-22","deadlineNote":"17:00","stage":"마감","summary":"오피스·물류 Core/Core+","result":"6월 8일 1차 정량평가 결과 개별 통지","url":"https://kpasset.go.kr/board.es?act=view&bid=0041&bid2=&bid3=&list_no=353&mid=a10510000000&nPage=2&tag="},
+{"id":"geps-2026-domestic-blind","inst":"공무원연금공단","title":"국내 부동산 블라인드 펀드 위탁운용사 선정","region":"국내","strategy":"지분 블라인드","size":"","posted":"2026-04-01","deadline":"","deadlineNote":"4월 공고","stage":"선정완료","summary":"","result":"코람코자산신탁","url":"https://weekly.hankooki.com/news/articleView.html?idxno=7170269"},
+{"id":"geps-2026-overseas-re-infra","inst":"공무원연금공단","title":"해외 부동산·인프라 국내 위탁운용사 선정","region":"해외","strategy":"재간접 위탁사","size":"","posted":"2026-02-01","deadline":"","deadlineNote":"2월 공고","stage":"선정완료","summary":"국내 위탁사가 해외 GP 펀드를 선정하는 구조","result":"현대인베스트먼트자산운용","url":"https://view.asiae.co.kr/article/2026041510521246866"},
+{"id":"nps-2026-domestic-re","inst":"국민연금 기금운용본부","title":"2026년 국민연금기금 국내 부동산투자 위탁운용사 선정 공고","region":"국내","strategy":"오퍼튜니스틱·대출","size":"최대 1.2조원 (2개 펀드 각 최대 6,000억)","posted":"2026-03-27","deadline":"2026-04-24","deadlineNote":"대출펀드는 7월 접수","stage":"마감","summary":"국내 상업용 부동산 한정","result":"","url":"https://nps.or.kr/pnsgdnc/bidgdnc/getOHAE0016M1.do?hmpgBbsCd=BS20240014&hmpgCd=01&menuId=MN24000977&pageIndex=1&pstId=ZZ202600000000000322&searchGbu=&searchText=&sortSe="},
+{"id":"kbiz-2026-equity-blind","inst":"중소기업중앙회(노란우산)","title":"2026년 국내 부동산 지분 블라인드 펀드 위탁운용사 선정 공고","region":"국내","strategy":"지분 블라인드","size":"","posted":"2026-02-09","deadline":"2026-02-27","deadlineNote":"16:00","stage":"선정완료","summary":"","result":"","url":"https://www.kbiz.or.kr/ko/contents/bbs/view.do?seq=162235&mnSeq=211&befNextYn=Y"},
+{"id":"cw-2026h1-senior-loan","inst":"건설근로자공제회","title":"2026년도 대체투자(국내 부동산 선순위 대출펀드) 위탁운용사 선정계획","region":"국내","strategy":"대출(선순위)","size":"700억원","posted":"2026-01-15","deadline":"","deadlineNote":"","stage":"선정완료","summary":"","result":"이지스자산운용","url":"https://www.cw.or.kr/index.do"},
+{"id":"kpost-2025-overseas-secondary","inst":"우정사업본부(우체국예금)","title":"[공고 2025-129호] 우체국예금 해외부동산 세컨더리 전략 펀드 위탁운용사 모집","region":"해외","strategy":"세컨더리","size":"USD 150mn 이내 (1~2개사)","posted":"2025-12-01","deadline":"2026-01-06","deadlineNote":"15:00 · 국/영문 공고","stage":"마감","summary":"해외 GP 직접 지원 가능한 영문 공고","result":"","url":"https://kpasset.go.kr/board.es?act=view&bid=0041&bid2=&bid3=&list_no=344&mid=a10510000000&nPage=1&tag="}
+]}
+</script>
+<script>
+{
+const SRC=[["국민연금","https://fund.nps.or.kr/impa/dlnginstslctnpbanclist/getOHEF0017M0.do"],["우정사업본부","https://kpasset.go.kr/board.es?bid=0041&intro_yn=Y&mid=a10510000000"],["금융투자협회","https://www.kofia.or.kr/brd/m_212/list.do"],["건설근로자공제회","https://www.cw.or.kr/index.do"],["중소기업중앙회","https://www.kbiz.or.kr/ko/contents/bbs/list.do?mnSeq=211"],["행정공제회","https://www.poba.or.kr/"],["공무원연금","https://www.geps.or.kr/"],["사학연금","https://www.tp.or.kr/"],["교직원공제회","https://www.ktcu.or.kr/"],["군인공제회","https://www.mmaa.or.kr/"],["과학기술인공제회","https://www.sema.or.kr/"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//.test(u||"")?u:"";
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const left=n=>{const d=pd(n.deadline);return d?Math.round((d-today)/864e5):null};
+const open=n=>{const l=left(n);return l!==null&&l>=0};
+const fd=s=>s?s.slice(2).replace(/-/g,"."):"–";
+const md=s=>s?(+s.slice(5,7))+"/"+(+s.slice(8,10)):"–";
+const ov=n=>n.region==="해외";
+const short=s=>String(s||"").replace(/\(.+?\)/g,"").replace("기금운용본부","").replace("공단","").trim();
+const MO=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],WD=["일","월","화","수","목","금","토"];
+let rows=[],view=new Date(today.getFullYear(),today.getMonth(),1),sel=null,range=12;
+const st={f:"all",q:"",s:"default",dir:1};
+$("dt").textContent=`${today.getFullYear()}.${pad(today.getMonth()+1)}.${pad(today.getDate())} (${WD[today.getDay()]})`;
+$("srcs").innerHTML=SRC.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener"><span>${esc(s[0])}</span>${ic("out")}</a></li>`).join("");
+$("rng").innerHTML=[[6,"6M"],[12,"1Y"],[24,"2Y"]].map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===range}">${l}</button>`).join("");
+$("rng").onclick=e=>{const b=e.target.closest("button");if(!b)return;range=+b.dataset.v;for(const x of $("rng").children)x.setAttribute("aria-pressed",+x.dataset.v===range);area()};
+$("ctl").innerHTML=[["all","전체"],["open","접수중"],["해외","해외"],["국내","국내"]].map(([k,l])=>`<button class="tab" data-k="${k}" aria-pressed="${st.f===k}">${l}</button>`).join("")+`<label class="srch">${ic("search")}<input id="q" type="search" placeholder="검색" aria-label="공고 검색"></label>`;
+$("ctl").onclick=e=>{const b=e.target.closest(".tab");if(!b)return;st.f=b.dataset.k;for(const t of $("ctl").querySelectorAll(".tab"))t.setAttribute("aria-pressed",t.dataset.k===st.f);list()};
+$("q").oninput=e=>{st.q=e.target.value;list()};
+document.querySelector("#notices thead").onclick=e=>{const th=e.target.closest("th");if(!th)return;const k=th.dataset.s;if(st.s===k)st.dir*=-1;else{st.s=k;st.dir=k==="posted"?-1:1}list()};
+
+function kpi(){
+  const o=rows.filter(open),o2=o.filter(n=>left(n)<=14),v=rows.filter(ov).length,T=rows.length||1,yr=String(today.getFullYear());
+  $("k1").textContent=o.length;$("k1s").textContent=o.length?`가장 빠른 D-${Math.min(...o.map(left))}`:"현재 없음";
+  $("k2").textContent=o2.length;$("k2s").textContent=o2.length?`${md([...o2].sort((a,b)=>a.deadline.localeCompare(b.deadline))[0].deadline)} 마감 예정`:"임박 없음";
+  $("k3").textContent=v;$("k3s").textContent=`전체의 ${Math.round(v/T*100)}%`;
+  $("k4").textContent=rows.length-v;$("k4s").textContent=`전체의 ${Math.round((rows.length-v)/T*100)}%`;
+  const y=rows.filter(n=>(n.posted||"").startsWith(yr)).length,py=rows.filter(n=>(n.posted||"").startsWith(String(+yr-1))).length;
+  $("k5").textContent=y;$("k5s").textContent=`누적 ${rows.length}건${py?` · 작년 ${py}`:""}`;
+  $("k6").textContent=rows.filter(n=>{const d=pd(n.posted);return d&&(today-d)/864e5<=30&&d<=today}).length;
+}
+function list(){
+  const q=st.q.trim().toLowerCase();
+  let v=rows.filter(n=>(st.f==="all"||(st.f==="open"?open(n):n.region===st.f))&&(!q||[n.inst,n.title,n.strategy,n.summary,n.result].join(" ").toLowerCase().includes(q)));
+  const key={st:n=>open(n)?left(n):9999,inst:n=>n.inst||"",title:n=>n.title||"",size:n=>n.size||"",posted:n=>n.posted||"",deadline:n=>n.deadline||""};
+  if(st.s==="default")v.sort((a,b)=>{const A=open(a),B=open(b);if(A!==B)return A?-1:1;return A?a.deadline.localeCompare(b.deadline):(b.posted||"").localeCompare(a.posted||"")});
+  else v.sort((a,b)=>{const x=key[st.s](a),y=key[st.s](b);return (x>y?1:x<y?-1:0)*st.dir});
+  for(const th of document.querySelectorAll("#notices th"))th.setAttribute("aria-sort",th.dataset.s===st.s?(st.dir>0?"ascending":"descending"):"none");
+  $("cnt").textContent=`${v.length}건`;
+  $("tb").innerHTML=v.length?v.map(n=>{const o=open(n),u=safe(n.url),dn=["선정완료"].includes(n.stage);
+    return `<tr><td class="st">${o?`<div class="dd">${left(n)===0?"D-Day":"D-"+left(n)}</div><span class="sp">접수중</span>`:`<span class="sp ${dn?"done":""}">${esc(n.stage||"마감")}</span>`}</td><td class="in">${esc(short(n.inst))}</td><td class="ttl"><a ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:""}>${esc(n.title)}</a><div class="x"><span class="pill ${ov(n)?"p-ov":"p-dom"}">${esc(n.region)}</span>${n.strategy?`<span class="pill p-st">${esc(n.strategy)}</span>`:""}${n.result?`선정: ${esc(n.result)}`:esc(n.summary||"")}</div></td><td class="sz">${esc(n.size||"–")}</td><td class="dt" data-l="공고">${fd(n.posted)}</td><td class="dt" data-l="마감">${fd(n.deadline)}</td></tr>`}).join(""):`<tr><td colspan="6" class="empty">조건에 맞는 공고가 없습니다.</td></tr>`;
+}
+function pri(){
+  let p=rows.filter(open).sort((a,b)=>a.deadline.localeCompare(b.deadline));
+  if(p.length<4)p=p.concat(rows.filter(n=>!open(n)).sort((a,b)=>(ov(b)-ov(a))||(b.posted||"").localeCompare(a.posted||"")).slice(0,4-p.length));
+  $("pri").innerHTML=p.slice(0,4).map((n,i)=>{const o=open(n),a=pd(n.posted),b=pd(n.deadline),u=safe(n.url);let pc=100;if(o&&a&&b)pc=Math.max(4,Math.min(100,Math.round((today-a)/(b-a)*100)));
+    return `<div class="pr"><span class="n">${pad(i+1)}</span><div><a ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:""}>${esc(n.title)}</a><div class="m">${esc(short(n.inst))} · ${esc(n.region)}${n.size?" · "+esc(n.size):""}</div><div class="tr"><i style="width:${pc}%"></i></div></div><span class="r">${o?`<b class="dd" style="font-size:15px">D-${left(n)}</b>`:esc(n.stage||"마감")}</span></div>`}).join("")||'<div class="empty">공고가 없습니다.</div>';
+}
+function cal(){
+  const y=view.getFullYear(),m=view.getMonth();$("calT").textContent=`${y}.${pad(m+1)}`;
+  const ev={};rows.forEach(n=>{if(n.deadline)(ev[n.deadline]??=[]).push(["dl",n]);if(n.posted)(ev[n.posted]??=[]).push(["dp",n])});
+  const s0=new Date(y,m,1-new Date(y,m,1).getDay());
+  let h=["일","월","화","수","목","금","토"].map(d=>`<div class="w">${d}</div>`).join("");
+  for(let i=0;i<42;i++){const d=new Date(s0.getFullYear(),s0.getMonth(),s0.getDate()+i),k=ymd(d),e=ev[k]||[];if(i>=35&&d.getMonth()!==m)break;
+    const ks=[...new Set(e.map(x=>x[0]))],dot=ks.length===2?"both":ks[0]||"";
+    h+=`<button class="${d.getMonth()!==m?"o":""} ${k===ymd(today)?"t":""} ${sel===k?"sel":""}" data-k="${k}" aria-label="${k}${e.length?` 일정 ${e.length}건`:""}">${d.getDate()}${dot&&k!==ymd(today)?`<i class="${dot}"></i>`:""}</button>`}
+  $("cal").innerHTML=h;
+  const pre=`${y}-${pad(m+1)}`;
+  const it=Object.entries(ev).filter(([k])=>sel?k===sel:k.startsWith(pre)).sort((a,b)=>a[0].localeCompare(b[0])).flatMap(([k,e])=>e.map(([c,n])=>({k,c,n})));
+  $("evs").innerHTML=it.length?it.map(({k,c,n})=>`<div><time>${md(k)}</time><span class="b" style="background:var(--${c==="dl"?"tc":"sg"})"></span><span>${esc(short(n.inst))} ${c==="dl"?"마감":"공고"} · ${esc(n.strategy||"")}</span></div>`).join(""):`<div style="display:block;color:var(--mute)">${sel?"이 날 일정 없음":"이번 달 일정 없음 — ‹ 로 이전 달 보기"}</div>`;
+}
+$("cal").onclick=e=>{const b=e.target.closest("button");if(!b)return;sel=sel===b.dataset.k?null:b.dataset.k;cal()};
+$("pv").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);sel=null;cal()};
+$("nx").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);sel=null;cal()};
+$("tdy").onclick=()=>{view=new Date(today.getFullYear(),today.getMonth(),1);sel=null;cal()};
+function area(){
+  const svg=$("area"),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const ms=Array.from({length:range},(_,i)=>{const d=new Date(today.getFullYear(),today.getMonth()-range+1+i,1);return {k:d.getFullYear()+"-"+pad(d.getMonth()+1),m:d.getMonth()+1,c:0,n:0}});
+  let acc=rows.filter(n=>(n.posted||"")<ms[0].k+"-01").length;const base=acc;
+  ms.forEach(x=>{x.n=rows.filter(n=>(n.posted||"").startsWith(x.k)).length;acc+=x.n;x.c=acc});
+  $("nwN").textContent=acc;
+  const mn=base,mx=Math.max(mn+1,acc),pl=2,pr=8,pt=8,pb=14,X=i=>pl+i*(W-pl-pr)/(ms.length-1),Y=v=>pt+(1-(v-mn)/(mx-mn))*(H-pt-pb);
+  const P=ms.map((x,i)=>[X(i),Y(x.c)]);let d=`M${P[0][0]},${P[0][1]}`;
+  for(let i=1;i<P.length;i++){const [x0,y0]=P[i-1],[x1,y1]=P[i],cx=(x0+x1)/2;d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`}
+  const L=P[P.length-1],step=ms.length>12?3:W<220?2:1;
+  svg.innerHTML=`<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4876C" stop-opacity=".5"/><stop offset="1" stop-color="#C4876C" stop-opacity="0"/></linearGradient></defs><path d="${d} L${L[0]},${H-pb} L${P[0][0]},${H-pb}Z" fill="url(#ag)"/><path d="${d}" fill="none" stroke="#E6C7B5" stroke-width="1.5"/>${ms.map((x,i)=>x.n?`<circle cx="${X(i)}" cy="${Y(x.c)}" r="2" fill="#F6E3D6"><title>${x.k}: ${x.n}건</title></circle>`:"").join("")}<circle cx="${L[0]}" cy="${L[1]}" r="3.5" fill="#FFF3EA"/>${ms.map((x,i)=>i%step===0||i===ms.length-1?`<text x="${X(i)}" y="${H-2}" text-anchor="middle" font-size="9" fill="rgba(241,237,229,.6)">${x.m}</text>`:"").join("")}`;
+}
+new ResizeObserver(area).observe($("fig"));
+function side(){
+  const ms=Array.from({length:6},(_,i)=>{const d=new Date(today.getFullYear(),today.getMonth()-5+i,1);return {k:d.getFullYear()+"-"+pad(d.getMonth()+1),l:(d.getMonth()+1)+"월"}});
+  const by={};rows.forEach(n=>(by[short(n.inst)]??=[]).push(n));
+  $("trk").innerHTML=`<tr><th>기관</th>${ms.map(m=>`<th>${m.l}</th>`).join("")}</tr>`+Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([k,a])=>`<tr><td title="${esc(k)}">${esc(k)}<small>${a.length}</small></td>${ms.map(m=>{const h=a.filter(n=>(n.posted||"").startsWith(m.k));return `<td><span class="dot ${h.length?"on":""} ${h.some(ov)?"ov":""}" title="${m.l} ${h.length}건">${h.length?ic("tick"):""}</span></td>`}).join("")}</tr>`).join("");
+  const g={};rows.forEach(n=>{const s=(n.strategy||"기타").replace(/\(.+?\)/g,"").split(/[·,]/)[0].trim()||"기타";g[s]=(g[s]||0)+1});const T=rows.length||1;
+  $("strat").innerHTML=Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>`<div class="gl"><span title="${esc(k)}">${esc(k)}</span><span class="tr"><i style="width:${v/T*100}%"></i></span><span class="v">${v}건 ${Math.round(v/T*100)}%</span></div>`).join("");
+}
+function all(){kpi();list();pri();cal();area();side()}
+const snap=JSON.parse($("snap").textContent);rows=snap.rows;$("upd").textContent=snap.checkedAt;all();
+fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.rows)&&j.rows.length){rows=j.rows;if(j.checkedAt)$("upd").textContent=j.checkedAt+(j.note?" · "+j.note:"");all()}}).catch(()=>{});
+if(window.claude&&typeof claude.use==="function"){claude.use("db").then(db=>{if(!db)return;
+  db.collection("notices").onSnapshot(s=>{const r=(s.docs||[]).map(d=>({id:d.id,...(typeof d.data==="function"?d.data():d.data)}));if(r.length){rows=r;all()}},()=>{});
+  db.doc("meta/status").onSnapshot(d=>{try{const m=d&&typeof d.data==="function"?d.data():null;if(m&&m.checkedAt)$("upd").textContent=m.checkedAt+(m.note?" · "+m.note:"")}catch(e){}},()=>{});
+}).catch(()=>{})}
+}
+</script>
+</body>
+</html>
