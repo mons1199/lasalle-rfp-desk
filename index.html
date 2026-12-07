@@ -30,6 +30,7 @@ svg.i{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-rf" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
 <symbol id="i-chevl" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
@@ -44,6 +45,10 @@ svg.i{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .hdr .t2{font-size:13px;font-weight:600}
 .hdr .meta{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
 .hdr .meta b{color:var(--ink);font-weight:600}
+.rf{display:inline-flex;align-items:center;gap:6px;background:var(--fo);color:var(--on);border:0;border-radius:999px;padding:0 14px;height:32px;font-size:12px;font-weight:600;align-self:center}
+.rf:hover{background:#33433a}.rf[disabled]{opacity:.7;cursor:wait}
+.rf.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.toast{font-size:12px;color:var(--tc);font-weight:600;align-self:center}
 .kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .k{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .k .lbl{display:block}
@@ -54,7 +59,7 @@ svg.i{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 @media(max-width:1000px){.kpi{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.hdr .meta{margin-left:0}}
 </style>
-<header class="hdr"><h1>RFP Desk</h1><span class="t2">국내 기관투자자 부동산 위탁운용사 공고</span><span class="meta"><span id="dt"></span><span>마지막 확인 <b id="upd"></b></span><span>평일 08:41 자동 확인</span></span></header>
+<header class="hdr"><h1>RFP Desk</h1><span class="t2">국내 기관투자자 부동산 위탁운용사 공고</span><span class="meta"><span id="dt"></span><span>마지막 확인 <b id="upd"></b></span><span>평일 08:41 자동 확인</span></span><span class="toast" id="toast" role="status" aria-live="polite"></span><button class="rf" id="rf" type="button"><svg class="i"><use href="#i-rf"/></svg>새로고침</button></header>
 <section class="kpi">
   <div class="k g"><div><span class="lbl">접수중</span><div class="s" id="k1s"></div></div><b class="num" id="k1">0</b></div>
   <div class="k t"><div><span class="lbl">14일 내 마감</span><div class="s" id="k2s"></div></div><b class="num" id="k2">0</b></div>
@@ -271,7 +276,18 @@ function side(){
 }
 function all(){kpi();list();pri();cal();area();side()}
 const snap=JSON.parse($("snap").textContent);rows=snap.rows;$("upd").textContent=snap.checkedAt;all();
-fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.rows)&&j.rows.length){rows=j.rows;if(j.checkedAt)$("upd").textContent=j.checkedAt+(j.note?" · "+j.note:"");all()}}).catch(()=>{});
+const keyOf=n=>n.id||((n.inst||"")+"|"+(n.title||""));
+function reload(manual){
+  const b=$("rf");if(manual){b.disabled=true;b.classList.add("spin");$("toast").textContent=""}
+  const before=new Set(rows.map(keyOf));
+  return fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+    if(j&&Array.isArray(j.rows)&&j.rows.length){rows=j.rows;if(j.checkedAt)$("upd").textContent=j.checkedAt+(j.note?" · "+j.note:"");all()}
+    if(manual){const nw=rows.filter(n=>!before.has(keyOf(n))).length;const t=new Date();$("toast").textContent=nw?`새 공고 ${nw}건 반영`:`최신 상태예요 (${pad(t.getHours())}:${pad(t.getMinutes())})`}
+  }).catch(()=>{if(manual)$("toast").textContent="불러오지 못했어요. 잠시 후 다시 눌러 주세요."}).finally(()=>{if(manual){b.disabled=false;b.classList.remove("spin")}});
+}
+$("rf").onclick=()=>reload(true);
+reload(false);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")reload(false)});
 if(window.claude&&typeof claude.use==="function"){claude.use("db").then(db=>{if(!db)return;
   db.collection("notices").onSnapshot(s=>{const r=(s.docs||[]).map(d=>({id:d.id,...(typeof d.data==="function"?d.data():d.data)}));if(r.length){rows=r;all()}},()=>{});
   db.doc("meta/status").onSnapshot(d=>{try{const m=d&&typeof d.data==="function"?d.data():null;if(m&&m.checkedAt)$("upd").textContent=m.checkedAt+(m.note?" · "+m.note:"")}catch(e){}},()=>{});
