@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>부동산 RFP 대시보드</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#060A14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RFP Desk">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -39,6 +47,8 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
 <symbol id="i-rf" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
 <symbol id="i-chk" viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
@@ -76,6 +86,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   <a href="#events" aria-label="마감 일정"><svg class="i"><use href="#i-cal"/></svg></a>
   <a href="#notices" aria-label="공고 목록"><svg class="i"><use href="#i-folder"/></svg></a>
   <div class="bt">
+    <button id="inst" aria-label="앱으로 설치" hidden><svg class="i"><use href="#i-dl"/></svg>앱 설치</button>
     <button id="rf" aria-label="새로고침"><svg class="i"><use href="#i-rf"/></svg>새로고침</button>
     <button id="mode" aria-label="밝기 전환"><svg class="i"><use href="#i-sun" id="modeI"/></svg><span id="modeT">Light</span></button>
     <div class="who"><span class="av">R</span></div>
@@ -203,6 +214,24 @@ details.more a{display:flex;justify-content:space-between;align-items:center;pad
 <section class="card" id="sources"><div class="ch"><h2>바로가기</h2></div><div class="sc" id="sc"></div><details class="more"><summary>출처 기관 전체 보기</summary><ul id="srcs"></ul></details><p class="note">해외 부동산 출자는 공개 공고 없이 개별 GP 접촉·국내 위탁사 선정으로 진행되는 경우가 많습니다.</p></section>
 </main>
 </div>
+<style>
+.rail .bt #inst{color:var(--blue2)}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(3,6,14,.6);backdrop-filter:blur(6px);padding:20px}
+.modal[hidden]{display:none}
+.modal .card{max-width:360px;width:100%;padding:22px}
+.modal h3{margin:0 0 6px;font-size:17px}.modal p{margin:0 0 14px;color:var(--mute);font-size:13px}
+.modal ol{margin:0 0 18px;padding-left:20px;display:grid;gap:10px;font-size:14px}
+.modal ol svg{width:16px;height:16px;vertical-align:-3px;color:var(--blue2)}
+.modal .ap{display:flex;gap:12px;align-items:center;margin-bottom:14px}.modal .ap img{width:52px;height:52px;border-radius:13px}
+.modal .row{display:flex;gap:8px;justify-content:flex-end}
+.mbtn{padding:9px 16px;border-radius:999px;font-weight:600;font-size:13px;border:1px solid var(--cardB);background:var(--chip)}
+.mbtn.pri{background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff;border:0}
+</style>
+<div class="modal" id="im" hidden role="dialog" aria-modal="true" aria-labelledby="imT"><div class="card">
+  <div class="ap"><img src="icon-192.png" alt=""><div><h3 id="imT">RFP Desk 앱 설치</h3><p style="margin:0">홈 화면에서 바로 열 수 있어요</p></div></div>
+  <div id="imB"></div>
+  <div class="row"><button class="mbtn" id="imX">닫기</button><button class="mbtn pri" id="imGo" hidden>설치하기</button></div>
+</div></div>
 
 <script id="snap" type="application/json">
 {
@@ -476,6 +505,26 @@ function list(){
 }
 function all(){head();area();pri();months();events();strat();list()}
 const snap=JSON.parse($("snap").textContent);rows=snap.rows;$("upd").textContent=snap.checkedAt;setMode(mode);all();
+
+
+let dp=null;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const inApp=location.hostname.endsWith("github.io")||location.hostname==="localhost";
+if(inApp&&!standalone){
+  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+  if(isIOS)$("inst").hidden=false;
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("inst").hidden=false});
+  addEventListener("appinstalled",()=>{$("inst").hidden=true;$("im").hidden=true});
+}
+const showM=()=>{const ios=isIOS&&!dp;
+  $("imB").innerHTML=ios?`<ol><li>Safari 아래쪽 <svg class="i"><use href="#i-share"/></svg> <b>공유</b> 버튼을 누르세요</li><li><b>홈 화면에 추가</b>를 고르세요</li><li>오른쪽 위 <b>추가</b>를 누르면 끝!</li></ol>`:dp?`<p>설치하면 브라우저 없이 앱처럼 열리고, 새로고침 버튼으로 최신 공고를 받아요.</p>`:`<ol><li>브라우저 주소창 오른쪽의 <b>설치</b> 아이콘이나 메뉴(⋮)를 누르세요</li><li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 고르세요</li></ol>`;
+  $("imGo").hidden=!dp;$("im").hidden=false;$("imX").focus()};
+$("inst").onclick=showM;
+$("imX").onclick=()=>{$("im").hidden=true};
+$("im").onclick=e=>{if(e.target.id==="im")$("im").hidden=true};
+addEventListener("keydown",e=>{if(e.key==="Escape")$("im").hidden=true});
+$("imGo").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$("im").hidden=true};
 
 const keyOf=n=>n.id||((n.inst||"")+"|"+(n.title||""));
 function reload(manual){
