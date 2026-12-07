@@ -14,7 +14,14 @@
 "stage": "심사중",
 "summary": "보수 차감 후 목표수익률 6%.",
 "result": "",
-"url": "https://www.cw.or.kr/index.do"
+"url": "https://www.cw.or.kr/index.do",
+"instEn": "Construction Workers Mutual Aid Assn. (CW)",
+"titleEn": "2026 H2 Alternative Investment Manager Selection – Domestic RE Senior Loan Fund",
+"strategyEn": "Debt (senior)",
+"sizeEn": "KRW 100bn (2 managers × KRW 50bn)",
+"resultEn": "",
+"summaryEn": "Domestic RE senior loan blind fund; target return 6% net of fees.",
+"deadlineNoteEn": "Final notice expected late December"
 },
 {
 "id": "kpost-2026-domestic-loan",
@@ -29,7 +36,14 @@
 "stage": "마감",
 "summary": "",
 "result": "",
-"url": "https://kpasset.go.kr/board.es?bid=0041&intro_yn=Y&mid=a10510000000"
+"url": "https://kpasset.go.kr/board.es?bid=0041&intro_yn=Y&mid=a10510000000",
+"instEn": "Korea Post (Savings)",
+"titleEn": "[Notice 2026-97] Korea Post Savings – Domestic RE Debt Strategy Fund Manager",
+"strategyEn": "Debt",
+"sizeEn": "",
+"resultEn": "",
+"summaryEn": "RFP and proposal forms on the Korea Post asset management board.",
+"deadlineNoteEn": ""
 },
 {
 "id": "kpost-2026-reits",
@@ -44,7 +58,14 @@
 "stage": "마감",
 "summary": "오피스·물류 Core/Core+",
 "result": "6월 8일 1차 정량평가 결과 개별 통지",
-"url": "https://kpasset.go.kr/board.es?act=view&bid=0041&bid2=&bid3=&list_no=353&mid=a10510000000&nPage=2&tag="
+"url": "https://kpasset.go.kr/board.es?act=view&bid=0041&bid2=&bid3=&list_no=353&mid=a10510000000&nPage=2&tag=",
+"instEn": "Korea Post",
+"titleEn": "[Notice 2026-57] Korea Post – Domestic RE REIT Manager",
+"strategyEn": "REIT · Core/Core+",
+"sizeEn": "~KRW 500bn (1 manager)",
+"resultEn": "Round-1 results notified Jun 8",
+"summaryEn": "Core/Core+ commercial RE incl. office and logistics; quantitative and qualitative review.",
+"deadlineNoteEn": "5:00 PM"
 },
 {
 "id": "geps-2026-domestic-blind",
@@ -59,7 +80,14 @@
 "stage": "선정완료",
 "summary": "오피스·물류·데이터센터 등 Core+ 전략. 펀드 규모 5,000억 내외 목표.",
 "result": "코람코자산신탁",
-"url": "https://weekly.hankooki.com/news/articleView.html?idxno=7170269"
+"url": "https://weekly.hankooki.com/news/articleView.html?idxno=7170269",
+"instEn": "Government Employees Pension Service (GEPS)",
+"titleEn": "Domestic RE Blind Fund Manager Selection (GEPS's first open RFP)",
+"strategyEn": "Equity blind · Core+",
+"sizeEn": "Up to KRW 250bn (1 manager)",
+"resultEn": "Koramco Asset Trust (announced Jun 18)",
+"summaryEn": "Core+ strategy across office, logistics and data centers; target fund size ~KRW 500bn.",
+"deadlineNoteEn": "Posted in April"
 },
 {
 "id": "geps-2026-overseas-re-infra",
@@ -74,7 +102,14 @@
 "stage": "선정완료",
 "summary": "국내 위탁사가 해외 GP 펀드를 선정하는 구조",
 "result": "현대인베스트먼트자산운용",
-"url": "https://view.asiae.co.kr/article/2026041510521246866"
+"url": "https://view.asiae.co.kr/article/2026041510521246866",
+"instEn": "Government Employees Pension Service (GEPS)",
+"titleEn": "Domestic Manager Selection for Overseas Real Estate & Infrastructure",
+"strategyEn": "Fund-of-funds manager",
+"sizeEn": "",
+"resultEn": "Hyundai Investments (Apr 15)",
+"summaryEn": "Invests in overseas RE and infra via a domestic manager; overseas GPs compete as underlying funds.",
+"deadlineNoteEn": "Posted in February"
 },
 {
 "id": "nps-2026-domestic-re",
@@ -89,7 +124,14 @@
 "stage": "마감",
 "summary": "국내 상업용 부동산 한정",
 "result": "",
-"url": "https://nps.or.kr/pnsgdnc/bidgdnc/getOHAE0016M1.do?hmpgBbsCd=BS20240014&hmpgCd=01&menuId=MN24000977&pageIndex=1&pstId=ZZ202600000000000322&searchGbu=&searchText=&sortSe="
+"url": "https://nps.or.kr/pnsgdnc/bidgdnc/getOHAE0016M1.do?hmpgBbsCd=BS20240014&hmpgCd=01&menuId=MN24000977&pageIndex=1&pstId=ZZ202600000000000322&searchGbu=&searchText=&sortSe=",
+"instEn": "National Pension Service (NPS)",
+"titleEn": "2026 NPS Domestic Real Estate Manager Selection (RE 2026-1)",
+"strategyEn": "Opportunistic · Non-core debt",
+"sizeEn": "Up to KRW 1.2tn (2 funds, up to KRW 600bn each)",
+"resultEn": "",
+"summaryEn": "Domestic commercial RE only (no residential); min. USD 500mn cumulative net investment, 5+ yrs track record.",
+"deadlineNoteEn": "Opportunistic 3:00 PM · Debt fund intake in July"
 },
 {
 "id": "kbiz-2026-equity-blind",
@@ -104,7 +146,14 @@
 "stage": "선정완료",
 "summary": "",
 "result": "",
-"url": "https://www.kbiz.or.kr/ko/contents/bbs/view.do?seq=162235&mnSeq=211&befNextYn=Y"
+"url": "https://www.kbiz.or.kr/ko/contents/bbs/view.do?seq=162235&mnSeq=211&befNextYn=Y",
+"instEn": "KBIZ Yellow Umbrella",
+"titleEn": "2026 Domestic RE Equity Blind Fund Manager Selection",
+"strategyEn": "Equity blind",
+"sizeEn": "",
+"resultEn": "",
+"summaryEn": "Quant review → due diligence → oral review → final selection in March.",
+"deadlineNoteEn": "4:00 PM"
 },
 {
 "id": "cw-2026h1-senior-loan",
@@ -119,7 +168,14 @@
 "stage": "선정완료",
 "summary": "",
 "result": "이지스자산운용",
-"url": "https://www.cw.or.kr/index.do"
+"url": "https://www.cw.or.kr/index.do",
+"instEn": "Construction Workers Mutual Aid Assn. (CW)",
+"titleEn": "2026 Alternative Investment Manager Selection – Domestic RE Senior Loan Fund",
+"strategyEn": "Debt (senior)",
+"sizeEn": "KRW 70bn",
+"resultEn": "IGIS Asset Management (KRW 70bn)",
+"summaryEn": "",
+"deadlineNoteEn": ""
 },
 {
 "id": "kpost-2025-overseas-secondary",
@@ -134,7 +190,14 @@
 "stage": "마감",
 "summary": "해외 GP 직접 지원 가능한 영문 공고",
 "result": "",
-"url": "https://kpasset.go.kr/board.es?act=view&bid=0041&bid2=&bid3=&list_no=344&mid=a10510000000&nPage=1&tag="
+"url": "https://kpasset.go.kr/board.es?act=view&bid=0041&bid2=&bid3=&list_no=344&mid=a10510000000&nPage=1&tag=",
+"instEn": "Korea Post (Savings)",
+"titleEn": "[Notice 2025-129] Korea Post Savings – Overseas RE Secondary Strategy Fund Manager",
+"strategyEn": "Overseas RE secondary",
+"sizeEn": "Up to USD 150mn (1–2 managers)",
+"resultEn": "",
+"summaryEn": "English RFP included; overseas GPs may apply directly.",
+"deadlineNoteEn": "3:00 PM · KR/EN notice"
 },
 {
 "id": "mmaa-2025-dev-blind",
@@ -149,7 +212,14 @@
 "stage": "선정완료",
 "summary": "수도권·광역시 개발사업·밸류애드 자산의 지분·대출 투자. 21개사 지원.",
 "result": "이지스자산운용·코람코자산운용 (각 500억)",
-"url": "https://core.asiae.co.kr/article/2025090215022084932"
+"url": "https://core.asiae.co.kr/article/2025090215022084932",
+"instEn": "Military Mutual Aid Assn. (MMAA)",
+"titleEn": "Domestic RE Development Blind Fund Manager Selection (first open RFP)",
+"strategyEn": "Development",
+"sizeEn": "KRW 100bn (2 × KRW 50bn)",
+"resultEn": "IGIS Asset Mgmt & Koramco Asset Mgmt (KRW 50bn each)",
+"summaryEn": "Equity and debt into development and value-add assets in Seoul metro and major cities; 21 applicants.",
+"deadlineNoteEn": "3:00 PM"
 },
 {
 "id": "ktcu-2025-golf-blind",
@@ -164,7 +234,14 @@
 "stage": "선정완료",
 "summary": "전국 5개 권역 골프장 인수. 국내 부동산 AUM 5,000억 이상 자격.",
 "result": "캡스톤자산운용 (우선협상대상자)",
-"url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03257046642269944"
+"url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03257046642269944",
+"instEn": "Korea Teachers' Credit Union (KTCU)",
+"titleEn": "Regional Golf Course Blind Real Estate Fund Manager Selection",
+"strategyEn": "Equity blind (golf courses)",
+"sizeEn": "KRW 500bn (1 manager, fully funded)",
+"resultEn": "Capstone Asset Management (preferred bidder)",
+"summaryEn": "Acquire golf courses across 5 regions; requires domestic RE AUM ≥ KRW 500bn.",
+"deadlineNoteEn": ""
 }
 ],
 "note": "출처 기관 확대"
