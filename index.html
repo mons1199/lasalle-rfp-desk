@@ -237,6 +237,7 @@ button.chipm{font-family:inherit;cursor:pointer;transition:background .15s,borde
 .pop.sheet{position:fixed;left:12px!important;right:12px;bottom:12px;top:auto!important;width:auto!important}.pop.sheet::before{display:none}
 @keyframes pin{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}}
+.pop[hidden]{display:none!important}
 .pop .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 12px 10px 16px;border-bottom:1px solid var(--line)}
 .pop .ph b{display:block;font-size:15px;color:var(--ink)}.pop .ph small{font-size:11px;color:var(--grn)}
 .pop .px{width:32px;height:32px;flex:none;border-radius:8px;border:1px solid var(--cardB);background:var(--chip);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}.pop .px:hover{border-color:var(--blue2)}
@@ -469,6 +470,7 @@ $("im").onclick=e=>{if(e.target.id==="im")$("im").hidden=true};
 addEventListener("keydown",e=>{if(e.key==="Escape"){$("im").hidden=true;hidePop()}});
 $("tb").addEventListener("click",e=>{const b=e.target.closest(".chipm");if(b){e.preventDefault();if(popFrom===b&&!$("pop").hidden)hidePop();else showPop(b)}});
 $("pop").addEventListener("click",e=>{if(e.target.closest(".px"))hidePop()});
+document.addEventListener("pointerdown",e=>{const P=$("pop");if(!P.hidden&&!P.contains(e.target)&&!e.target.closest(".chipm"))hidePop()});
 addEventListener("resize",hidePop);
 $("imGo").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$("im").hidden=true};
 
