@@ -89,7 +89,9 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .rail .bt button:hover{color:var(--ink);background:var(--chip)}
 .rail .bt .av{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--blue2),#1e2a6b);display:grid;place-items:center;color:#fff;font:600 12px Inter,sans-serif}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-content:start}
-.s2{grid-column:span 2}.s3{grid-column:span 3}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:1/-1}
+.main-list{border-color:rgba(118,176,255,.28);box-shadow:0 0 0 1px rgba(118,176,255,.08),0 18px 50px -20px rgba(48,92,255,.35)}.main-list>.ch h2{font-size:17px}
+@media(max-width:700px){.main-list>.ch{flex-wrap:wrap;gap:8px}.main-list>.ch h2{width:100%;white-space:nowrap;font-size:15px}}
 @media(max-width:1180px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.s3{grid-column:span 2}}
 @media(max-width:700px){.app{grid-template-columns:minmax(0,1fr);padding:8px;gap:8px}.grid{gap:8px}.card{padding:12px 14px;border-radius:14px}.ch{margin-bottom:6px}.ch h2{font-size:13px}.rail a,.rail button.rb,.rail .bt button{width:auto;min-width:50px;min-height:44px;padding:4px 6px}.rail{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;padding:6px 8px;background:var(--card);backdrop-filter:blur(18px);border:1px solid var(--cardB);border-radius:16px;overflow-x:auto}.rail .lg{margin:0 6px 0 0;width:36px;height:36px}.rail .bt{margin:0 0 0 auto;display:flex;gap:2px}.rail .bt .who{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>.card{grid-column:span 2}.grid>.date,.grid>.timer,.grid>.mood,.grid>.sys{grid-column:span 1}.grid{grid-auto-flow:row dense}.mood .wv{display:none}.mood b.m{margin:2px 0 8px}.sys .bars .r{grid-template-columns:minmax(0,1fr) 30px}.sys .bars .tr{display:none}
 .hello{min-height:0}.hello h1{font-size:21px;margin:0 0 4px}.hello small{font-size:12px}.hello p{font-size:12px}.hello .fig{min-height:52px;margin-top:4px}.hello .hdr{top:10px;right:10px}.hello .tm{display:none}
@@ -102,10 +104,10 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <nav class="rail card" aria-label="메뉴">
   <div class="lg">R</div>
   <a href="#top" class="on" aria-label="대시보드"><svg class="i"><use href="#i-home"/></svg><span class="lb" data-i="nHome">홈</span></a>
+  <a href="#notices" aria-label="공고 목록"><svg class="i"><use href="#i-folder"/></svg><span class="lb" data-i="nAll">전체 목록</span></a>
   <a href="#pri" aria-label="주목 공고"><svg class="i"><use href="#i-grid"/></svg><span class="lb" data-i="nKey">주목 공고</span></a>
   <a href="#stats" aria-label="통계"><svg class="i"><use href="#i-chart"/></svg><span class="lb" data-i="nStats">통계</span></a>
   <a href="#events" aria-label="마감 일정"><svg class="i"><use href="#i-cal"/></svg><span class="lb" data-i="nDue">마감</span></a>
-  <a href="#notices" aria-label="공고 목록"><svg class="i"><use href="#i-folder"/></svg><span class="lb" data-i="nAll">전체 목록</span></a>
   <div class="bt">
     <button id="inst" aria-label="앱으로 설치" hidden><svg class="i"><use href="#i-dl"/></svg><span data-i="install">앱 설치</span></button>
     <button id="rf" aria-label="새로고침"><svg class="i"><use href="#i-rf"/></svg><span data-i="refresh">새로고침</span></button>
@@ -150,6 +152,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <section class="card hello s2"><div class="hdr"><div class="lang" role="group" aria-label="Language"><button data-l="ko">KO</button><button data-l="en">EN</button></div><span class="tm num" id="clock"></span></div><small id="greet"></small><h1 data-i="name">Rachel</h1><p id="sub"></p><div class="fig" id="fig"><svg id="area" aria-label="누적 공고 추이"></svg></div></section>
 <section class="card date"><small id="dw"></small><b class="d num" id="dt"></b><div class="big"><span class="ic"><svg class="i"><use href="#i-bld"/></svg></span><div><span class="num" id="kOpen">0</span><em data-i="openNow">지금 접수중</em></div></div><div class="hl"><span><span data-i="in14">14일 내</span> <b id="kSoon">0</b></span><span><span data-i="last30">최근 30일</span> <b id="k30">0</b></span><span><span data-i="total">누적</span> <b id="kAll">0</b></span></div><div style="font-size:11px;color:var(--dim);margin-top:10px"><span data-i="checked">확인</span> <span id="upd"></span><span class="toast" id="toast" role="status" aria-live="polite"></span></div></section>
 <section class="card timer" id="tm"><div class="ch"><h2 data-i="nextDl">다음 마감</h2><span class="r" id="nxL"></span></div><div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="7"/><circle id="nxR" cx="60" cy="60" r="50" fill="none" stroke="url(#og)" stroke-width="7" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" style="filter:drop-shadow(0 0 6px rgba(249,115,22,.55))"/></svg><div class="c"><b id="nxD">–</b><span id="nxS">접수중 공고 없음</span></div></div><a class="btn" id="nxA" href="#notices"><svg class="i"><use href="#i-play"/></svg><span id="nxB">공고 목록</span></a><div class="tt" id="nxT"></div></section>
+<section class="card s4 main-list" id="notices"><div class="ch"><h2><span data-i="allNotices">전체 공고</span> <span class="sp" id="cnt"></span></h2><div class="ctl" id="ctl"></div></div><div class="ib" id="ib" role="group"></div><div style="overflow-x:auto"><table class="stack"><thead><tr><th data-s="st" data-i="thSt">상태</th><th data-s="inst" data-i="thInst">기관</th><th data-s="title" data-i="thTitle">공고명</th><th data-s="mgr" data-i="thMgr">선정 운용사</th><th data-s="size" data-i="thSize">규모</th><th data-s="posted" data-i="thPosted">공고일</th><th data-s="deadline" data-i="thDl">마감</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 
 <style>
 .prod{display:grid;grid-template-columns:minmax(0,1fr) 116px;align-items:start;gap:10px}
@@ -253,7 +256,6 @@ details.more a{display:flex;justify-content:space-between;align-items:center;pad
 .note{font-size:11px;color:var(--dim);margin:12px 0 0;line-height:1.5}
 @media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:62px minmax(0,1fr);padding:6px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 4px}.stack td.st{grid-row:span 5}.stack td.sz,.stack td.dt,.stack td.in{grid-column:2;font-size:11px;color:var(--mute)}.stack td.dt::before{content:attr(data-l) " "}.srch input{width:100px}}
 </style>
-<section class="card s3" id="notices"><div class="ch"><h2><span data-i="allNotices">전체 공고</span> <span class="sp" id="cnt"></span></h2><div class="ctl" id="ctl"></div></div><div class="ib" id="ib" role="group"></div><div style="overflow-x:auto"><table class="stack"><thead><tr><th data-s="st" data-i="thSt">상태</th><th data-s="inst" data-i="thInst">기관</th><th data-s="title" data-i="thTitle">공고명</th><th data-s="mgr" data-i="thMgr">선정 운용사</th><th data-s="size" data-i="thSize">규모</th><th data-s="posted" data-i="thPosted">공고일</th><th data-s="deadline" data-i="thDl">마감</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <section class="card" id="sources"><div class="ch"><h2 data-i="shortcuts">바로가기</h2></div><div class="sc" id="sc"></div><details class="more"><summary data-i="allSrc">출처 기관 전체 보기</summary><ul id="srcs"></ul></details><p class="note" data-i="note">해외 부동산 출자는 공개 공고 없이 개별 GP 접촉·국내 위탁사 선정으로 진행되는 경우가 많습니다.</p></section>
 </main>
 </div>
