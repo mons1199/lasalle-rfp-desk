@@ -1,6 +1,6 @@
 {
- "checkedAt": "2026-12-10 13:40",
- "note": "새 공고 1건",
+ "checkedAt": "2026-12-11 08:23",
+ "note": "새 공고 0건 · 결과 갱신 0건",
  "rows": [
   {
    "addedAt": "2026-12-07",
@@ -18,11 +18,11 @@
    "strategy": "대출(선순위)",
    "strategyEn": "Debt (senior)",
    "summary": "목표수익률 5.2%. 2개사 선정 계획이었으나 1개사만 선정.",
+   "summaryEn": "Target 5.2%. Planned 2 managers; only 1 selected.",
    "title": "2026년도 대체투자(국내 부동산 선순위 대출펀드) 위탁운용사 선정계획",
    "titleEn": "2026 Alternative Investment Manager Selection – Domestic RE Senior Loan Fund",
    "url": "https://www.cw.or.kr/index.do",
-   "id": "cw-2026h1-senior-loan",
-   "summaryEn": "Target 5.2%. Planned 2 managers; only 1 selected."
+   "id": "cw-2026h1-senior-loan"
   },
   {
    "addedAt": "2026-12-07",
@@ -115,7 +115,6 @@
    "id": "geps-2026-overseas-re-infra"
   },
   {
-   "id": "hug-2026-future-city-fund",
    "addedAt": "2026-12-10",
    "deadline": "",
    "deadlineNote": "게시일 추정 · 2호 모펀드 단계적 준비",
@@ -135,10 +134,10 @@
    "summaryEn": "Funds early-stage and construction costs for old new-town rebuilding with HUG guarantees. Watch for Fund No.2.",
    "title": "미래도시펀드 1호 모펀드 위탁운용사 선정",
    "titleEn": "Future City Fund No.1 Master Fund Manager Selection",
-   "url": "https://m.news.nate.com/view/20260129n31723"
+   "url": "https://m.news.nate.com/view/20260129n31723",
+   "id": "hug-2026-future-city-fund"
   },
   {
-   "id": "kamco-2023-pf-normalization",
    "addedAt": "2026-12-10",
    "deadline": "2023-05-24",
    "deadlineNote": "25개 제안서 접수",
@@ -158,7 +157,8 @@
    "summaryEn": "Buys distressed PF loans and restructures projects; predecessor of the 2026 round (KRW 3tn).",
    "title": "PF사업장 정상화 지원펀드 위탁운용사 선정 (1차)",
    "titleEn": "PF-site Normalization Support Fund Manager Selection (Round 1)",
-   "url": "http://www.investchosun.com/site/data/html_dir/2023/06/12/2023061280239.html"
+   "url": "http://www.investchosun.com/site/data/html_dir/2023/06/12/2023061280239.html",
+   "id": "kamco-2023-pf-normalization"
   },
   {
    "addedAt": "2026-12-10",
@@ -195,6 +195,7 @@
    "result": "미래에셋자산운용 (3/23 통보, 숏리스트 이지스·마스턴·ARA)",
    "resultEn": "Mirae Asset Global Investments (notified Mar 23; shortlist IGIS, Mastern, ARA)",
    "size": "총 5,000억원 이내 (1개사)",
+   "sizeEn": "Up to KRW 500bn (1 manager)",
    "stage": "선정완료",
    "strategy": "지분 블라인드",
    "strategyEn": "Equity blind",
@@ -203,11 +204,9 @@
    "title": "2026년 국내 부동산 지분 블라인드 펀드 위탁운용사 선정 공고",
    "titleEn": "2026 Domestic RE Equity Blind Fund Manager Selection",
    "url": "https://www.kbiz.or.kr/ko/contents/bbs/view.do?seq=162235&mnSeq=211&befNextYn=Y",
-   "id": "kbiz-2026-equity-blind",
-   "sizeEn": "Up to KRW 500bn (1 manager)"
+   "id": "kbiz-2026-equity-blind"
   },
   {
-   "id": "kobc-2025-port-logistics",
    "addedAt": "2026-12-10",
    "deadline": "2025-11-10",
    "deadlineNote": "4개사 지원(이지스·신한·KB·우리)",
@@ -227,7 +226,8 @@
    "summaryEn": "Invests in port facilities under the Harbor Act: hinterland tenants, terminals, logistics parks.",
    "title": "항만물류 인프라 블라인드펀드 위탁운용사 선정",
    "titleEn": "Port & Logistics Infrastructure Blind Fund Manager Selection",
-   "url": "https://www.dealbook.co.kr/haejingong-hangmanmulryu-witagunyongsae-ijiseuunyong-sinhanunyong-seonjeong/comments/"
+   "url": "https://www.dealbook.co.kr/haejingong-hangmanmulryu-witagunyongsae-ijiseuunyong-sinhanunyong-seonjeong/comments/",
+   "id": "kobc-2025-port-logistics"
   },
   {
    "addedAt": "2026-12-08",
@@ -253,7 +253,6 @@
    "id": "kobc-2026-americas-logistics"
   },
   {
-   "id": "kpost-2025-core-blind",
    "addedAt": "2026-12-10",
    "deadline": "",
    "deadlineNote": "게시일은 우협 보도일 기준",
@@ -273,7 +272,8 @@
    "summaryEn": "Prime office/logistics core; 7% target IRR, up to 12 years. Third Korea Post core series.",
    "title": "우체국금융 국내 부동산 코어전략 블라인드펀드 위탁운용사 모집",
    "titleEn": "Korea Post – Domestic RE Core Strategy Blind Fund Manager",
-   "url": "https://www.speconomy.com/news/articleView.html?idxno=400135"
+   "url": "https://www.speconomy.com/news/articleView.html?idxno=400135",
+   "id": "kpost-2025-core-blind"
   },
   {
    "addedAt": "2026-12-07",
@@ -389,7 +389,6 @@
    "id": "mmaa-2025-dev-blind"
   },
   {
-   "id": "nps-2024-core-platform",
    "addedAt": "2026-12-10",
    "deadline": "2024-12-31",
    "deadlineNote": "20여 개사 지원 · 숏리스트 6곳",
@@ -409,10 +408,10 @@
    "summaryEn": "Shortlist: IGIS, Samsung SRA, KB, Capstone, Hyundai Inv., ARA. Target IRR 8.3%.",
    "title": "국내 부동산 코어플랫폼 펀드 위탁운용사 선정",
    "titleEn": "NPS Domestic RE Core Platform Fund Manager Selection",
-   "url": "https://news.nate.com/view/20250314n31103"
+   "url": "https://news.nate.com/view/20250314n31103",
+   "id": "nps-2024-core-platform"
   },
   {
-   "id": "nps-2024-loan",
    "addedAt": "2026-12-10",
    "deadline": "",
    "deadlineNote": "",
@@ -431,10 +430,10 @@
    "summaryEn": "First debt round in 5 years; domestic commercial RE loans.",
    "title": "국내 부동산 대출형 펀드 위탁운용사 선정",
    "titleEn": "NPS Domestic RE Debt Fund Manager Selection",
-   "url": "https://marketin.edaily.co.kr/News/Read?newsId=03926166642168264"
+   "url": "https://marketin.edaily.co.kr/News/Read?newsId=03926166642168264",
+   "id": "nps-2024-loan"
   },
   {
-   "id": "nps-2025-value-add",
    "addedAt": "2026-12-10",
    "deadline": "",
    "deadlineNote": "숏리스트: 페블스톤·퍼시픽·한화·현대인베",
@@ -454,7 +453,8 @@
    "summaryEn": "First value-add round in 7 years; no residential. Pebblestone KRW 300bn and Pacific KRW 400bn funds closed.",
    "title": "2025년 국내 부동산투자 중소형 위탁운용사(밸류애드) 선정",
    "titleEn": "2025 NPS Domestic RE Small/Mid Manager Selection (Value-add)",
-   "url": "https://v.daum.net/v/20250825091538296"
+   "url": "https://v.daum.net/v/20250825091538296",
+   "id": "nps-2025-value-add"
   },
   {
    "addedAt": "2026-12-07",
@@ -466,6 +466,7 @@
    "posted": "2026-03-27",
    "region": "국내",
    "result": "오퍼튜니스틱 숏리스트 4곳: 미래에셋·코람코신탁·현대인베스트먼트·캐피탈랜드 (7/30 전주 선정위, 최종 2곳 공식 미발표) · 논코어 대출 결과 미확인",
+   "resultEn": "Opportunistic shortlist: Mirae Asset, Koramco Trust, Hyundai Investments, CapitaLand (committee Jul 30 in Jeonju; final 2 not officially announced) · Non-core debt result not yet reported",
    "size": "최대 1.2조원 (각 최대 6,000억, 2개사씩)",
    "sizeEn": "Up to KRW 1.2tn (2 funds, up to KRW 600bn each)",
    "stage": "심사중",
@@ -476,8 +477,7 @@
    "title": "2026년 국민연금기금 국내 부동산투자 위탁운용사 선정 공고 ((부동산)2026-1호)",
    "titleEn": "2026 NPS Domestic Real Estate Manager Selection (RE 2026-1)",
    "url": "https://nps.or.kr/pnsgdnc/bidgdnc/getOHAE0016M1.do?hmpgBbsCd=BS20240014&hmpgCd=01&menuId=MN24000977&pageIndex=1&pstId=ZZ202600000000000322&searchGbu=&searchText=&sortSe=",
-   "id": "nps-2026-domestic-re",
-   "resultEn": "Opportunistic shortlist: Mirae Asset, Koramco Trust, Hyundai Investments, CapitaLand (committee Jul 30 in Jeonju; final 2 not officially announced) · Non-core debt result not yet reported"
+   "id": "nps-2026-domestic-re"
   },
   {
    "addedAt": "2026-12-08",
