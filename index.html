@@ -229,6 +229,22 @@ td.st{white-space:nowrap;width:70px}
 .b-done{color:var(--grn);background:rgba(74,222,128,.1)}
 .nx{color:var(--org)}
 td.mg{min-width:180px;max-width:280px}.mc{display:flex;flex-wrap:wrap;gap:4px}.chipm{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;background:rgba(74,222,128,.1);color:var(--ink);border:1px solid rgba(74,222,128,.25);white-space:nowrap}
+button.chipm{font-family:inherit;cursor:pointer;transition:background .15s,border-color .15s}button.chipm:hover{background:rgba(74,222,128,.2);border-color:rgba(74,222,128,.5)}button.chipm[aria-expanded=true]{background:var(--grn);color:#062;border-color:var(--grn)}button.chipm:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.pop{position:absolute;z-index:60;max-height:min(70vh,460px);display:flex;flex-direction:column;background:rgba(16,22,40,.97);border:1px solid rgba(118,176,255,.3);border-radius:14px;box-shadow:0 20px 60px -10px rgba(0,0,0,.6);backdrop-filter:blur(14px);animation:pin .16s ease-out}
+:root[data-mode=light] .pop{background:rgba(255,255,255,.98)}
+.pop::before{content:"";position:absolute;top:-7px;left:calc(var(--ax,50%) - 7px);width:12px;height:12px;background:inherit;border-left:1px solid rgba(118,176,255,.3);border-top:1px solid rgba(118,176,255,.3);transform:rotate(45deg)}
+.pop.up::before{top:auto;bottom:-7px;transform:rotate(225deg)}
+.pop.sheet{position:fixed;left:12px!important;right:12px;bottom:12px;top:auto!important;width:auto!important}.pop.sheet::before{display:none}
+@keyframes pin{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+.pop .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 12px 10px 16px;border-bottom:1px solid var(--line)}
+.pop .ph b{display:block;font-size:15px;color:var(--ink)}.pop .ph small{font-size:11px;color:var(--grn)}
+.pop .px{width:32px;height:32px;flex:none;border-radius:8px;border:1px solid var(--cardB);background:var(--chip);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}.pop .px:hover{border-color:var(--blue2)}
+.pop ul{list-style:none;margin:0;padding:6px 8px 10px;overflow-y:auto}
+.pop li{padding:9px 8px;border-radius:10px}.pop li+li{border-top:1px solid var(--line)}
+.pop .pt{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--mute);margin-bottom:3px}
+.pop li a{display:block;font-size:12.5px;font-weight:600;line-height:1.4;color:var(--ink)}.pop li a[href]:hover{color:var(--blue2)}
+.pop .pm{font-size:11px;color:var(--mute);margin-top:3px;line-height:1.45}
 .mn{font-size:10.5px;color:var(--mute);margin-top:3px}.mw{font-size:11px;color:var(--org);font-weight:600}.ms{font-size:11px;color:var(--mute);line-height:1.45}.ms b{color:var(--org);font-weight:600}
 @media(max-width:700px){.stack td.mg{grid-column:2;max-width:none;min-width:0;padding-top:4px}.stack tr.run{background:rgba(245,158,87,.07);box-shadow:inset 3px 0 0 var(--org)}.stack tr.run td{background:none}.stack tr.run td:first-child{box-shadow:none}.stack td.st{grid-row:span 5}}
 .ib{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
@@ -258,6 +274,7 @@ details.more a{display:flex;justify-content:space-between;align-items:center;pad
 </style>
 <section class="card" id="sources"><div class="ch"><h2 data-i="shortcuts">바로가기</h2></div><div class="sc" id="sc"></div><details class="more"><summary data-i="allSrc">출처 기관 전체 보기</summary><ul id="srcs"></ul></details><p class="note" data-i="note">해외 부동산 출자는 공개 공고 없이 개별 GP 접촉·국내 위탁사 선정으로 진행되는 경우가 많습니다.</p></section>
 </main>
+<div class="pop" id="pop" role="dialog" hidden></div>
 </div>
 <style>
 .rail .bt #inst{color:var(--blue2)}
@@ -287,11 +304,11 @@ const SRC=[["국민연금","https://fund.nps.or.kr/impa/dlnginstslctnpbanclist/g
 const SRC_EN=["NPS","GEPS","Teachers' Pension (TP)","Korea Post","Korea Investment Corp. (KIC)","Teachers' Credit Union (KTCU)","Military MAA (MMAA)","POBA","Police MAA","Fire Officials MAA","Scientists' MAA (SEMA)","Local Finance Assn. (LOFA)","Construction Workers MAA (CW)","KBIZ Yellow Umbrella","National Credit Union Fed.","MG Saemaeul Geumgo","KOFIA notices"];
 const SC=[["NPS","국민연금","NPS",0],["우본","우정사업본부","Korea Post",3],["KIC","KIC","KIC",4],["교공","교직원","KTCU",5],["군공","군인","MMAA",6],["금투","금투협","KOFIA",16]];
 const I={ko:{name:"Rachel",install:"앱 설치",nHome:"홈",nKey:"주목 공고",nStats:"통계",nDue:"마감",nAll:"전체 목록",refresh:"새로고침",openNow:"지금 접수중",in14:"14일 내",last30:"최근 30일",total:"누적",checked:"확인",nextDl:"다음 마감",ovShare:"해외 부동산 비중",ovCnt:"해외 공고",allCnt:"전체 공고",priT:"주목할 공고",seeAll:"전체 보기",moodT:"시장 동향",last90:"최근 90일 공고",monthly:"월별 공고 수",last12:"최근 12개월",dom:"국내",inclOv:"해외 포함",dlSched:"마감 일정",stratT:"전략별 비중",allNotices:"전체 공고",thSt:"상태",thInst:"기관",thTitle:"공고명",thSize:"규모",thPosted:"공고일",thDl:"마감",shortcuts:"바로가기",allSrc:"출처 기관 전체 보기",note:"해외 부동산 출자는 공개 공고 없이 개별 GP 접촉·국내 위탁사 선정으로 진행되는 경우가 많습니다.",imT:"RFP Desk 앱 설치",imS:"홈 화면에서 바로 열 수 있어요",close:"닫기",doInstall:"설치하기",
- g:["Good Night,","Good Morning,","Good Afternoon,","Good Evening,"],subOpen:(n,d)=>`접수중 ${n}건 · 가장 빠른 마감 D-${d}. 놓치지 마세요.`,subNone:"지금 접수중인 공고는 없어요. 새 공고가 뜨면 바로 알려드릴게요.",dlOn:(m,d)=>`${m}/${d} 마감`,noOpen:"접수중 공고 없음",openSrc:"원문 보기",goList:"공고 목록",nxEmpty:"새 공고가 올라오면 마감까지 남은 날을 보여줍니다",ovG:v=>`해외 공고 ${v}건 — 국내 위탁사 경유 포함`,ovNone:"아직 해외 공고가 없어요",mood:["잠잠","보통","활발"],cnt:n=>`${n}건`,cum:(k,c)=>`${k} 누적 ${c}건`,mTip:(k,n,o)=>`${k}: ${n}건${o?` (해외 ${o})`:""}`,upcoming:"다가오는 마감",recentDl:"최근 마감",propDl:"제안서 마감",dl:"마감",noEv:"일정이 없습니다.",noRows:"공고가 없습니다.",noMatch:"조건에 맞는 공고가 없습니다.",tabs:["전체","접수중","심사중","선정완료","해외","국내"],thMgr:"선정 운용사",allInst:"전체 기관",wait:"결과 대기",sl:"숏리스트",pb:"우협",runN:n=>`심사중 ${n}건`,search:"검색",open:"접수중",sel:"선정: ",posted:"공고",other:"기타",
+ g:["Good Night,","Good Morning,","Good Afternoon,","Good Evening,"],subOpen:(n,d)=>`접수중 ${n}건 · 가장 빠른 마감 D-${d}. 놓치지 마세요.`,subNone:"지금 접수중인 공고는 없어요. 새 공고가 뜨면 바로 알려드릴게요.",dlOn:(m,d)=>`${m}/${d} 마감`,noOpen:"접수중 공고 없음",openSrc:"원문 보기",goList:"공고 목록",nxEmpty:"새 공고가 올라오면 마감까지 남은 날을 보여줍니다",ovG:v=>`해외 공고 ${v}건 — 국내 위탁사 경유 포함`,ovNone:"아직 해외 공고가 없어요",mood:["잠잠","보통","활발"],cnt:n=>`${n}건`,cum:(k,c)=>`${k} 누적 ${c}건`,mTip:(k,n,o)=>`${k}: ${n}건${o?` (해외 ${o})`:""}`,upcoming:"다가오는 마감",recentDl:"최근 마감",propDl:"제안서 마감",dl:"마감",noEv:"일정이 없습니다.",noRows:"공고가 없습니다.",noMatch:"조건에 맞는 공고가 없습니다.",tabs:["전체","접수중","심사중","선정완료","해외","국내"],thMgr:"선정 운용사",popN:n=>`선정된 블라인드펀드 ${n}건`,allInst:"전체 기관",wait:"결과 대기",sl:"숏리스트",pb:"우협",runN:n=>`심사중 ${n}건`,search:"검색",open:"접수중",sel:"선정: ",posted:"공고",other:"기타",
  checking:"확인 중…",newN:n=>`새 공고 ${n}건`,fresh:"최신 상태",fail:"불러오지 못함",
  ios:`<ol><li>Safari 아래쪽 <svg class="i"><use href="#i-share"/></svg> <b>공유</b> 버튼을 누르세요</li><li><b>홈 화면에 추가</b>를 고르세요</li><li>오른쪽 위 <b>추가</b>를 누르면 끝!</li></ol>`,prompt:`<p>설치하면 브라우저 없이 앱처럼 열리고, 새로고침 버튼으로 최신 공고를 받아요.</p>`,manual:`<ol><li>브라우저 주소창 오른쪽의 <b>설치</b> 아이콘이나 메뉴(⋮)를 누르세요</li><li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 고르세요</li></ol>`},
 en:{name:"Rachel",install:"Install",nHome:"Home",nKey:"Key RFPs",nStats:"Stats",nDue:"Deadlines",nAll:"All RFPs",refresh:"Refresh",openNow:"open now",in14:"Due in 14d",last30:"Last 30d",total:"Total",checked:"Checked",nextDl:"Next Deadline",ovShare:"Overseas RE Share",ovCnt:"Overseas",allCnt:"All RFPs",priT:"Key RFPs",seeAll:"View all",moodT:"Market Pulse",last90:"RFPs in last 90 days",monthly:"Monthly RFPs",last12:"Last 12 months",dom:"Domestic",inclOv:"Incl. overseas",dlSched:"Deadlines",stratT:"Strategy Mix",allNotices:"All RFPs",thSt:"Status",thInst:"Institution",thTitle:"RFP",thSize:"Size",thPosted:"Posted",thDl:"Due",shortcuts:"Shortcuts",allSrc:"All source institutions",note:"Overseas real estate allocations are often made via direct GP outreach or domestic fund-of-funds managers, without a public RFP.",imT:"Install RFP Desk",imS:"Open it straight from your home screen",close:"Close",doInstall:"Install",
- g:["Good Night,","Good Morning,","Good Afternoon,","Good Evening,"],subOpen:(n,d)=>`${n} RFP${n>1?"s":""} open · nearest deadline D-${d}. Don't miss it.`,subNone:"No RFPs are open right now. We'll alert you as soon as one is posted.",dlOn:(m,d)=>`Due ${m}/${d}`,noOpen:"No open RFPs",openSrc:"Open RFP",goList:"All RFPs",nxEmpty:"Shows days left once a new RFP is posted",ovG:v=>`${v} overseas RFP${v>1?"s":""}, incl. via domestic managers`,ovNone:"No overseas RFPs yet",mood:["Quiet","Steady","Active"],cnt:n=>`${n}`,cum:(k,c)=>`${k} cumulative ${c}`,mTip:(k,n,o)=>`${k}: ${n}${o?` (${o} overseas)`:""}`,upcoming:"Upcoming",recentDl:"Recent",propDl:"proposal due",dl:"deadline",noEv:"No deadlines.",noRows:"No RFPs.",noMatch:"No matching RFPs.",tabs:["All","Open","Under review","Selected","Overseas","Domestic"],thMgr:"Selected manager(s)",allInst:"All institutions",wait:"Awaiting result",sl:"Shortlist",pb:"Preferred",runN:n=>`${n} under review`,search:"Search",open:"Open",sel:"Selected: ",posted:"Posted",other:"Other",
+ g:["Good Night,","Good Morning,","Good Afternoon,","Good Evening,"],subOpen:(n,d)=>`${n} RFP${n>1?"s":""} open · nearest deadline D-${d}. Don't miss it.`,subNone:"No RFPs are open right now. We'll alert you as soon as one is posted.",dlOn:(m,d)=>`Due ${m}/${d}`,noOpen:"No open RFPs",openSrc:"Open RFP",goList:"All RFPs",nxEmpty:"Shows days left once a new RFP is posted",ovG:v=>`${v} overseas RFP${v>1?"s":""}, incl. via domestic managers`,ovNone:"No overseas RFPs yet",mood:["Quiet","Steady","Active"],cnt:n=>`${n}`,cum:(k,c)=>`${k} cumulative ${c}`,mTip:(k,n,o)=>`${k}: ${n}${o?` (${o} overseas)`:""}`,upcoming:"Upcoming",recentDl:"Recent",propDl:"proposal due",dl:"deadline",noEv:"No deadlines.",noRows:"No RFPs.",noMatch:"No matching RFPs.",tabs:["All","Open","Under review","Selected","Overseas","Domestic"],thMgr:"Selected manager(s)",popN:n=>`${n} blind fund mandate${n>1?"s":""} won`,allInst:"All institutions",wait:"Awaiting result",sl:"Shortlist",pb:"Preferred",runN:n=>`${n} under review`,search:"Search",open:"Open",sel:"Selected: ",posted:"Posted",other:"Other",
  checking:"Checking…",newN:n=>`${n} new`,fresh:"Up to date",fail:"Couldn't load",
  ios:`<ol><li>Tap <svg class="i"><use href="#i-share"/></svg> <b>Share</b> at the bottom of Safari</li><li>Choose <b>Add to Home Screen</b></li><li>Tap <b>Add</b> — done!</li></ol>`,prompt:`<p>Once installed, it opens like an app without the browser. Tap Refresh for the latest RFPs.</p>`,manual:`<ol><li>Click the <b>Install</b> icon in the address bar, or the browser menu (⋮)</li><li>Choose <b>Install app</b> or <b>Add to Home Screen</b></li></ol>`}};
 const RG={"해외":"Overseas","국내":"Domestic"},SG={"선정완료":"Selected","심사중":"Under review","마감":"Closed","접수중":"Open"};
@@ -398,9 +415,22 @@ function mgr(n){const r=F(n,"result");if(!r)return `<span class="mw">${L().wait}
   const m=r.match(/^(.*?)\s*\((.*)\)\s*$/);let main=m?m[1]:r,note=m?m[2]:"";
   const sl=/^(숏리스트|오퍼튜니스틱 숏리스트|Opportunistic shortlist|Shortlist)/i.test(main)||n.stage!=="선정완료";
   if(sl)return `<div class="ms">${/숏리스트|shortlist/i.test(r)||n.stage==="선정완료"?"":`<b>${L().sl}</b> `}${esc(r).replace(/(숏리스트[^:：]*[:：]|[A-Za-z ]*shortlist[^:]*:)/i,"<b>$1</b>")}</div>`;
-  main=main.replace(/\s*(우선협상대상자|선정|– preferred bidders?|selected)\s*$/i,"");
-  const names=main.split(/[·,&]| and /).map(x=>x.trim()).filter(Boolean);
-  return `<div class="mc">${names.map(x=>`<span class="chipm">${esc(x)}</span>`).join("")}</div>${note?`<div class="mn">${esc(note)}</div>`:""}`}
+  const names=mnames(n);
+  return `<div class="mc">${names.map(x=>`<button type="button" class="chipm" data-m="${esc(mkey(x))}" aria-haspopup="dialog">${esc(x)}</button>`).join("")}</div>${note?`<div class="mn">${esc(note)}</div>`:""}`}
+function mnames(n){const r=F(n,"result");if(!r||n.stage!=="선정완료")return[];const m=r.match(/^(.*?)\s*\((.*)\)\s*$/);let main=(m?m[1]:r).replace(/\s*(우선협상대상자|선정|– preferred bidders?|selected)\s*$/i,"");
+  return main.split(/[·,&]| and /).map(x=>x.trim()).filter(Boolean)}
+function mkey(x){return x.replace(/\s*\d[\d,.]*\s*(억|조)?원?$/,"").replace(/\s*\(.*\)$/,"").replace(/\s+(asset management|asset mgmt|am|global investments)$/i,"").replace(/\s/g,"").toLowerCase()}
+function mlabel(x){return x.replace(/\s*\d[\d,.]*\s*(억|조)?원?$/,"").trim()}
+function showPop(btn){const k=btn.dataset.m,lab=mlabel(btn.textContent);
+  const hits=rows.filter(n=>mnames(n).some(x=>mkey(x)===k)).sort((a,b)=>(b.posted||"").localeCompare(a.posted||""));
+  const P=$("pop");P.innerHTML=`<div class="ph"><div><b>${esc(lab)}</b><small>${L().popN(hits.length)}</small></div><button type="button" class="px" aria-label="${L().close}">×</button></div><ul>${hits.map(n=>{const u=safe(n.url),m=F(n,"result").match(/\((.*)\)\s*$/);return `<li><div class="pt"><span class="pill ${ov(n)?"p-ov":"p-dom"}">${esc(RGN(n))}</span><span>${esc(INST(n))}</span></div><a ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:""}>${esc(F(n,"title"))}</a><div class="pm">${[F(n,"strategy"),F(n,"size"),m?m[1]:""].filter(Boolean).map(esc).join(" · ")}</div></li>`}).join("")}</ul>`;
+  P.hidden=false;P.setAttribute("aria-label",lab);
+  const r=btn.getBoundingClientRect(),W=Math.min(360,innerWidth-24);P.style.width=W+"px";
+  if(innerWidth<=700){P.classList.add("sheet");P.style.left=P.style.top="";}
+  else{P.classList.remove("sheet");let x=r.left+r.width/2-W/2;x=Math.max(12,Math.min(x,innerWidth-W-12));const h=P.offsetHeight;let y=r.bottom+10+scrollY,up=false;if(r.bottom+10+h>innerHeight&&r.top-10-h>0){y=r.top-10-h+scrollY;up=true}P.style.left=x+scrollX+"px";P.style.top=y+"px";P.classList.toggle("up",up);P.style.setProperty("--ax",(r.left+r.width/2-x)+"px")}
+  document.querySelectorAll(".chipm[aria-expanded]").forEach(b=>b.removeAttribute("aria-expanded"));btn.setAttribute("aria-expanded","true");
+  P.querySelector(".px").focus();popFrom=btn}
+let popFrom=null;function hidePop(){const P=$("pop");if(P.hidden)return;P.hidden=true;if(popFrom){popFrom.removeAttribute("aria-expanded");popFrom.focus();popFrom=null}}
 function ibar(){const g={};rows.forEach(n=>{const k=short(n.inst);if(!g[k])g[k]={n:0,run:0,en:n.instEn||""};g[k].n++;if(pend(n))g[k].run++});
   const lab=(k,e)=>{if(lang!=="en"||!e)return k;const m=e.match(/\(([^)]+)\)\s*$/);return m?m[1]:e};
   const e=Object.entries(g).sort((a,b)=>b[1].run-a[1].run||b[1].n-a[1].n||a[0].localeCompare(b[0]));
@@ -436,7 +466,10 @@ const showM=()=>{const ios=isIOS&&!dp;
 $("inst").onclick=showM;
 $("imX").onclick=()=>{$("im").hidden=true};
 $("im").onclick=e=>{if(e.target.id==="im")$("im").hidden=true};
-addEventListener("keydown",e=>{if(e.key==="Escape")$("im").hidden=true});
+addEventListener("keydown",e=>{if(e.key==="Escape"){$("im").hidden=true;hidePop()}});
+$("tb").addEventListener("click",e=>{const b=e.target.closest(".chipm");if(b){e.preventDefault();if(popFrom===b&&!$("pop").hidden)hidePop();else showPop(b)}});
+$("pop").addEventListener("click",e=>{if(e.target.closest(".px"))hidePop()});
+addEventListener("resize",hidePop);
 $("imGo").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$("im").hidden=true};
 
 const keyOf=n=>n.id||((n.inst||"")+"|"+(n.title||""));
