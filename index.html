@@ -476,7 +476,7 @@ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const inApp=location.hostname.endsWith("github.io")||location.hostname==="localhost";
 if(inApp&&!standalone){
-  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!rl&&navigator.serviceWorker.controller){rl=true;location.reload()}})}
   if(isIOS)$("inst").hidden=false;
   addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("inst").hidden=false});
   addEventListener("appinstalled",()=>{$("inst").hidden=true;$("im").hidden=true});
