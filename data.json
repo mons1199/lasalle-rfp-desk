@@ -1,6 +1,6 @@
 {
- "checkedAt": "2026-12-16 08:20",
- "note": "새 공고 0건 · 결과 갱신 0건",
+ "checkedAt": "2026-12-17 08:27",
+ "note": "새 공고 1건 · 결과 갱신 0건",
  "rows": [
   {
    "addedAt": "2026-12-07",
@@ -342,6 +342,29 @@
    "titleEn": "[Notice 2026-57] Korea Post – Domestic RE REIT Manager",
    "url": "https://kpasset.go.kr/board.es?act=view&bid=0041&bid2=&bid3=&list_no=353&mid=a10510000000&nPage=2&tag=",
    "id": "kpost-2026-reits"
+  },
+  {
+   "addedAt": "2026-12-17",
+   "deadline": "",
+   "deadlineNote": "",
+   "deadlineNoteEn": "",
+   "inst": "우정사업본부(우체국금융)",
+   "instEn": "Korea Post (Postal Savings & Insurance)",
+   "posted": "2026-05-15",
+   "region": "국내",
+   "result": "이지스자산운용 (1,500억원, 2026-06-26 우본 홈페이지 발표)",
+   "resultEn": "IGIS Asset Management (KRW 150bn, announced 2026-06-26 on Korea Post website)",
+   "size": "1,500억원",
+   "sizeEn": "KRW 150bn",
+   "stage": "선정완료",
+   "strategy": "리츠·대출 멀티전략",
+   "strategyEn": "REITs + debt multi-strategy",
+   "summary": "상장리츠 약 70%와 선순위 담보대출 약 30%를 섞어 인컴과 유동성을 함께 노리는 1,500억원 단일 위탁 펀드",
+   "summaryEn": "Single KRW 150bn mandate blending ~70% listed REITs with ~30% senior secured property loans for income and liquidity",
+   "title": "2026년 우체국금융 국내부동산 멀티전략(상장리츠·담보대출) 펀드 위탁운용사 모집",
+   "titleEn": "2026 Korea Post domestic real estate multi-strategy fund (listed REITs + secured loans) manager search",
+   "url": "https://www.asiaasset.com/corporates/korean-asset-manager-igis-wins-150-billion-won-real-estate-fund-mandate-from-korea-post/",
+   "id": "kpost-2026-reits-loan-multi"
   },
   {
    "addedAt": "2026-12-08",
