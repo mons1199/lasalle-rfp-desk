@@ -1,6 +1,6 @@
 {
- "checkedAt": "2026-12-23 08:40",
- "note": "새 공고 0건 · 결과 갱신 0건",
+ "checkedAt": "2026-12-24 08:28",
+ "note": "새 공고 1건 · 결과 갱신 0건",
  "rows": [
   {
    "addedAt": "2026-12-07",
@@ -136,6 +136,29 @@
    "titleEn": "Future City Fund No.1 Master Fund Manager Selection",
    "url": "https://m.news.nate.com/view/20260129n31723",
    "id": "hug-2026-future-city-fund"
+  },
+  {
+   "addedAt": "2026-12-24",
+   "deadline": "2027-01-07",
+   "deadlineNote": "나라장터 제출 2027-01-05(화) 10:00 ~ 01-07(목) 10:00",
+   "deadlineNoteEn": "Submit via KONEPS, Jan 5 2027 10:00 – Jan 7 2027 10:00 KST",
+   "inst": "주택도시보증공사(HUG)",
+   "instEn": "Korea Housing & Urban Guarantee Corporation (HUG)",
+   "posted": "2026-12-23",
+   "region": "국내",
+   "result": "",
+   "resultEn": "",
+   "size": "미공개 (1개사 선정)",
+   "sizeEn": "Undisclosed (1 manager)",
+   "stage": "접수중",
+   "strategy": "대출 (HUG 보증부 주택사업 대출)",
+   "strategyEn": "Debt (HUG-guaranteed housing project loans)",
+   "summary": "전월세 안심신탁 예치금을 굴리는 펀드로, 주택사업자가 금융기관에서 빌리고 HUG가 원리금을 보증하는 대출 등에 투자하며 운용사 1곳을 뽑습니다.",
+   "summaryEn": "Fund deploying jeonse/monthly-rent safe-trust deposits into loans to housing developers whose principal and interest are guaranteed by HUG; one manager to be selected.",
+   "title": "「2026년 주택공급 활성화 펀드」 위탁운용사 선정계획 공고",
+   "titleEn": "2026 Housing Supply Activation Fund – manager selection",
+   "url": "https://www.kofia.or.kr/brd/m_212/view.do?seq=425",
+   "id": "hug-2026-housing-supply-fund"
   },
   {
    "addedAt": "2026-12-10",
